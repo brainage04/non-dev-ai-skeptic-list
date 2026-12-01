@@ -20,18 +20,16 @@ Every account in `blocklist.csv` has a matching line in `evidence.jsonl` with th
 | File | What it is |
 |---|---|
 | `blocklist.csv` | `username,display_name,evidence_post` – one row per listed account |
+| `usernames.txt` | One handle per line, same accounts as `blocklist.csv` |
+| `ids.txt` | One X user ID per line. An ID never changes when a handle does. Accounts whose handle no longer resolves have no ID here |
 | `evidence.jsonl` | Full decision record for every account reviewed, listed or not |
 | `README.md` | This document: criteria, method, appeals |
 
 ## How to use it on X
 
-X has no native block-list import anymore. The maintained community path is the [XActions Block List Manager](https://xactions.app/scripts/block-list-manager) console script:
+X has no native block-list import. Block each account from its profile (`https://x.com/i/user/<ID>` opens the profile for an ID in `ids.txt`), or use a browser script or agent that does the same clicks, one block every few seconds.
 
-1. Open [x.com](https://x.com) logged in, press F12, open the Console.
-2. Paste the script from the XActions page (it is readable JS; nothing is sent anywhere).
-3. Run: `importBlockList(["user1","user2"])` with the handles from `blocklist.csv`.
-
-At ~2-3 s per account, a few hundred entries take under half an hour. The script only clicks Block through the normal UI; it never sends your credentials anywhere.
+X's automation rules say scripting the X website "may result in the permanent suspension of your account" ([X automation rules](https://help.x.com/en/rules-and-policies/x-automation)). X publishes no daily block limit ([X limits](https://help.x.com/en/rules-and-policies/x-limits)). Keep the pace slow and stop at the first rate-limit or warning screen.
 
 ## Appeals
 
@@ -71,3 +69,4 @@ The full run log for the pilot harvest (18-19 Nov 2026) is in `evidence.jsonl`.
 - 2026-11-21: owner verdicts on the review queue. 8 listed (nullDorito, KingPootPoot, blehipede, Dandy_Kaiju, QueenCodaDev, taiping_rebel, TFS_Rogue, TheslimeA), 2 not-listed (Zocklukas, vertexcubed_), 3 not-candidate (tamagochi_game, WackyMatthew91, Animencyclo). 12 listed total.
 - 2026-11-22: owner verdicts. Fewixofficial and Anime_Dingo not listed. Review queue empty. 12 listed total.
 - 2026-11-22: background checks on all 12 listed accounts. QueenCodaDev and taiping_rebel removed for developer evidence. 10 listed total.
+- 2026-12-01: added `usernames.txt` and `ids.txt` (8 of 10 handles resolve to an ID; V2_Ultrakill_ and KingPootPoot return 404). Replaced the XActions instructions. 10 listed total.
